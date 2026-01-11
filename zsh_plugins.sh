@@ -49,8 +49,13 @@ if ! grep -q "### zsh plugin zsh-syntax-highlighting ###" ~/.zshrc; then
   echo 'source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh' >> ~/.zshrc
 fi
 
-# 権限の修正
-chmod go-w /usr/local/share
+# 権限の修正（Homebrewのshareディレクトリ）
+if command -v brew &> /dev/null; then
+  BREW_SHARE=$(brew --prefix)/share
+  if [ -d "$BREW_SHARE" ]; then
+    chmod go-w "$BREW_SHARE"
+  fi
+fi
 autoload -Uz compinit
 compinit
 
