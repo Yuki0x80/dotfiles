@@ -59,9 +59,20 @@ echo "Cursor: Cursor公式サイトからダウンロードしてください。
 echo "VM Fusion: VM Fusion公式サイトからダウンロードしてください。プロダクトキーの設定もお忘れなく。"
 echo "Hex Fiend: Hex Fiend公式サイトからダウンロードしてください。"
 echo "Obsidian: Obsidian公式サイトからダウンロードしてください。"
+echo "Docker Desktop: Docker Desktop公式サイトからダウンロードしてください。"
 echo "4. その他の設定やカスタマイズを行ってください。"
 echo "=========================================="
 echo "E-mailの設定"
-echo ".ssh .rloginの設定"
+echo ".sshs設定"
 echo "ObsidianのVault設定:iCloudのObsidianフォルダを指定"
-echo ""
+echo "ssh-add ~/.ssh/id_rsa"
+echo """
+# コピー（例）
+cp -R old_mac/.ssh ~/.ssh
+
+# 権限修正
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_*
+chmod 644 ~/.ssh/*.pub
+chmod 600 ~/.ssh/config
+"""
