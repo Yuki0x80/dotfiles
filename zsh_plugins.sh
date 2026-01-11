@@ -37,7 +37,7 @@ if ! grep -q "### zsh plugin Powerlevel10k ###" ~/.zshrc; then
   echo 'POWERLEVEL10K_DISABLE_CONFIGURATION_WIZARD=true' >> ~/.zshrc
   echo '# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh' >> ~/.zshrc
   echo '[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh' >> ~/.zshrc                                            
-  echo 'zstyle ':omz:update' mode auto' >> ~/.zshrc
+  echo 'zstyle ":omz:update" mode auto' >> ~/.zshrc
 fi
 
 # zsh plugin zsh-syntax-highlightingのインストールと設定
