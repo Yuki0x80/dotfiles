@@ -86,3 +86,6 @@ else
   echo ""
   echo "✓ commonファイルのシンボリックリンク作成が完了しました。"
 fi
+
+# 変更を反映
+source ~/.zshrc
