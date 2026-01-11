@@ -33,7 +33,11 @@ if ! brew list powerlevel10k &>/dev/null; then
 fi
 if ! grep -q "### zsh plugin Powerlevel10k ###" ~/.zshrc; then
   echo '\n### zsh plugin Powerlevel10k ###' >> ~/.zshrc
-  echo "source $(brew --prefix)/opt/powerlevel10k/powerlevel10k.zsh-theme" >> ~/.zshrc
+  echo 'source "$(brew --prefix powerlevel10k)/share/powerlevel10k/powerlevel10k.zsh-theme"' >> ~/.zshrc
+  echo 'POWERLEVEL10K_DISABLE_CONFIGURATION_WIZARD=true' >> ~/.zshrc
+  echo '# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh' >> ~/.zshrc
+  echo '[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh' >> ~/.zshrc                                            
+  echo 'zstyle ':omz:update' mode auto' >> ~/.zshrc
 fi
 
 # zsh plugin zsh-syntax-highlightingのインストールと設定
@@ -44,6 +48,11 @@ if ! grep -q "### zsh plugin zsh-syntax-highlighting ###" ~/.zshrc; then
   echo '\n### zsh plugin zsh-syntax-highlighting ###' >> ~/.zshrc
   echo 'source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh' >> ~/.zshrc
 fi
+
+# 権限の修正
+chmod go-w /usr/local/share
+autoload -Uz compinit
+compinit
 
 # 変更を反映
 source ~/.zshrc

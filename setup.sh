@@ -43,6 +43,7 @@ if ! command -v eksctl &> /dev/null; then
   brew tap weaveworks/tap
   brew install weaveworks/tap/eksctl
   brew upgrade eksctl && brew link --overwrite eksctl
+  brew unlink eksctl && brew link eksctl
 else
   echo "eksctlは既にインストールされています。"
 fi
@@ -96,7 +97,7 @@ aws --version
 # CLI fzfのインストール（未インストールの場合）
 if ! command -v fzf &> /dev/null; then
   echo "fzfをインストールします..."
-  brew install fzf
+  yes | brew install fzf
   if ! grep -q "### fzf ###" ~/.zshrc; then
     echo '\n### fzf ###' >> ~/.zshrc
     $(brew --prefix)/opt/fzf/install --no-update-rc
@@ -198,6 +199,10 @@ if ! command -v node &> /dev/null; then
   if ! grep -q 'export PATH=$HOME/.nodebrew/current/bin:$PATH' ~/.zshrc; then
     echo 'export PATH=$HOME/.nodebrew/current/bin:$PATH' >> ~/.zshrc
   fi
+  if ! grep -q 'export NODEBREW_ROOT=/usr/local/var/nodebrew' ~/.zshrc; then
+    echo 'export NODEBREW_ROOT=/usr/local/var/nodebrew' >> ~/.zshrc
+  fi
+
   source ~/.zshrc
   nodebrew install stable
   nodebrew use stable
@@ -211,6 +216,7 @@ pip3 install pipx
 pipx ensurepath
 pipx install ghunt
 brew install jadx apktool hashcat binwalk
+brew cleanup binwalk
 sudo gem install zsteg
 brew install php@8.2
 if ! grep -q 'export PATH="/usr/local/opt/php@8.2/bin:$PATH"' ~/.zshrc; then
