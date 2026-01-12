@@ -103,6 +103,20 @@ else
   echo "警告: pipが見つかりません。"
 fi
 
+if command -v pip &> /dev/null; then
+  pip install --upgrade pip
+else
+  echo "警告: pipが見つかりません。"
+fi
+
+# uvのインストール（未インストールの場合）
+if ! command -v uv &> /dev/null; then
+  echo "uvをインストールします..."
+  brew install uv
+else
+  echo "uvは既にインストールされています。"
+fi
+
 # OpenSSLのインストール（未インストールの場合）
 if ! command -v openssl &> /dev/null; then
   echo "OpenSSLをインストールします..."
