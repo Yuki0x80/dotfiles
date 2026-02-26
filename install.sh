@@ -106,9 +106,6 @@ cat <<'EOF'
    • Caido
      公式サイト: https://caido.io/
    
-   • Cursor
-     公式サイト: https://cursor.sh/
-   
    • VM Fusion
      公式サイト: https://www.vmware.com/products/fusion.html
      注意: プロダクトキーの設定もお忘れなく
@@ -126,6 +123,8 @@ cat <<'EOF'
    • E-mailの設定
    • ObsidianのVault設定: iCloudのObsidianフォルダを指定
    • SSH鍵の追加: ssh-add ~/.ssh/id_rsa
+   • GitHub CLIの認証（gh 利用時）: gh auth login
+     ログイン後、シェルで GH_TOKEN が自動で設定されます。
 
    【SSH鍵の移行方法（例）】
    # 古いMacからSSH鍵をコピー
