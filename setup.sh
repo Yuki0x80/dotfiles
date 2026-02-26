@@ -149,6 +149,24 @@ else
   echo "AWS CLIは既にインストールされています。"
 fi
 
+# GitHub CLI（gh）のインストール（未インストールの場合）
+if ! command -v gh &> /dev/null; then
+  echo "GitHub CLI（gh）をインストールします..."
+  brew install gh
+else
+  echo "GitHub CLI（gh）は既にインストールされています。"
+fi
+# gh 認証トークンを GH_TOKEN に設定（ログイン済みの場合のみ .zshrc に追加）
+if ! grep -q "### GitHub CLI ###" ~/.zshrc; then
+  echo '\n### GitHub CLI ###' >> ~/.zshrc
+  cat <<'EOF' >> ~/.zshrc
+if command -v gh &> /dev/null; then
+  TOKEN=$(gh auth token 2>/dev/null) && export GH_TOKEN=$TOKEN
+fi
+EOF
+  source ~/.zshrc
+fi
+
 # CLI fzfのインストール（未インストールの場合）
 if ! command -v fzf &> /dev/null; then
   echo "fzfをインストールします..."

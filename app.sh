@@ -31,3 +31,4 @@ install_cask http-toolkit
 install_cask fig
 install_cask freedly
 install_cask claude-code
+install_cask cursor
